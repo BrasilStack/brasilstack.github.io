@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://brasilstack.github.io/sitemap.xml
+Sitemap: https://brasilstack.com.br/sitemap.xml

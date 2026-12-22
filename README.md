@@ -1,6 +1,6 @@
 # BrasilStack — site institucional
 
-Site da organização em [brasilstack.github.io](https://brasilstack.github.io/), publicado pelo GitHub Pages a partir de `main` e da raiz deste repositório.
+Site da organização em [brasilstack.com.br](https://brasilstack.com.br/), publicado pelo GitHub Pages a partir de `main` e da raiz deste repositório.
 
 ## Executar localmente
 

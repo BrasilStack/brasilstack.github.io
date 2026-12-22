@@ -31,7 +31,11 @@ const server = http.createServer((req, res) => {
     const base = `http://127.0.0.1:${server.address().port}`;
     await page.goto(base, { waitUntil: 'networkidle' });
     assert.match(await page.title(), /BrasilStack/);
-    assert.equal(await page.locator('meta[property=\"og:image\"]').getAttribute('content'), 'https://brasilstack.github.io/assets/brand/og-image.png');
+    assert.equal(await page.locator('link[rel=\"canonical\"]').getAttribute('href'), 'https://brasilstack.com.br/');
+    assert.equal(fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim(), 'brasilstack.com.br');
+    assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /https:\/\/brasilstack\.com\.br\//);
+    assert.match(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8'), /https:\/\/brasilstack\.com\.br\/sitemap\.xml/);
+    assert.equal(await page.locator('meta[property=\"og:image\"]').getAttribute('content'), 'https://brasilstack.com.br/assets/brand/og-image.png');
     assert.equal(await page.locator('meta[name=\"twitter:card\"]').getAttribute('content'), 'summary_large_image');
     assert.equal(await page.locator('meta[property=\"og:image:width\"]').getAttribute('content'), '1200');
     assert.equal(await page.locator('meta[property=\"og:image:height\"]').getAttribute('content'), '630');

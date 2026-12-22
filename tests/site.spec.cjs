@@ -6,7 +6,7 @@ const http = require('node:http');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.xml': 'application/xml' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml' };
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   const file = path.resolve(root, `.${pathname}`);
@@ -31,6 +31,20 @@ const server = http.createServer((req, res) => {
     const base = `http://127.0.0.1:${server.address().port}`;
     await page.goto(base, { waitUntil: 'networkidle' });
     assert.match(await page.title(), /BrasilStack/);
+    assert.equal(await page.locator('link[rel=\"canonical\"]').getAttribute('href'), 'https://brasilstack.com.br/');
+    assert.equal(fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim(), 'brasilstack.com.br');
+    assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /https:\/\/brasilstack\.com\.br\//);
+    assert.match(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8'), /https:\/\/brasilstack\.com\.br\/sitemap\.xml/);
+    assert.equal(await page.locator('meta[property=\"og:image\"]').getAttribute('content'), 'https://brasilstack.com.br/assets/brand/og-image.png');
+    assert.equal(await page.locator('meta[name=\"twitter:card\"]').getAttribute('content'), 'summary_large_image');
+    assert.equal(await page.locator('meta[property=\"og:image:width\"]').getAttribute('content'), '1200');
+    assert.equal(await page.locator('meta[property=\"og:image:height\"]').getAttribute('content'), '630');
+    const imageResponse = await page.request.get(`${base}/assets/brand/og-image.png`);
+    assert.equal(imageResponse.status(), 200);
+    assert.match(imageResponse.headers()['content-type'], /image\/png/);
+    const imageBytes = await imageResponse.body();
+    assert.equal(imageBytes.readUInt32BE(16), 1200);
+    assert.equal(imageBytes.readUInt32BE(20), 630);
     assert.equal(await page.locator('.project').count(), 6);
     await page.getByRole('button', { name: 'Ver todos os projetos' }).click();
     assert.equal(await page.locator('.project').count(), 42);
@@ -45,14 +59,20 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('.menu').getAttribute('aria-expanded'), 'true');
     assert.equal(await page.evaluate(() => { document.querySelector('#navlinks').classList.remove('open'); document.querySelector('.menu').setAttribute('aria-expanded', 'false'); return document.documentElement.scrollWidth <= innerWidth; }), true);
     const sectionIds = await page.locator('main section[id]').evaluateAll(nodes => nodes.map(node => node.id));
-    assert.ok(['governanca', 'empresas', 'patrocinio', 'projetos', 'documentacao', 'lideranca', 'maturidade'].every(id => sectionIds.includes(id)), `seções ausentes: ${sectionIds.join(', ')}`);
-    assert.ok(await page.locator('.status-note').count() > 0);
+    assert.ok(['governanca', 'empresas', 'patrocinio', 'projetos', 'documentacao', 'lideranca', 'maturidade', 'contato'].every(id => sectionIds.includes(id)), `seções ausentes: ${sectionIds.join(', ')}`);
+    assert.equal(await page.locator('#estagio').count(), 1);
+    assert.equal(await page.locator('#navlinks > a, #navlinks > details').count(), 5);
+    assert.equal(await page.locator('#navlinks .nav-group').count(), 2);
+    assert.match(await page.locator('#contato a[href*=\"issues/new\"]').getAttribute('href'), /template=contato\.yml/);
+    assert.match(await page.locator('#contato a[href*=\"security/advisories/new\"]').getAttribute('href'), /security\/advisories\/new/);
     const missingAnchors = await page.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.getAttribute('href').slice(1)).filter(id => id && !document.getElementById(id)));
     assert.deepEqual(missingAnchors, [], 'todos os links internos devem apontar para um ID existente');
     await page.locator('.menu').click();
+    await page.locator('#navlinks summary').filter({ hasText: 'Desenvolvedores' }).click();
     await page.locator('#navlinks a[href="#maturidade"]').click();
     assert.equal(new URL(page.url()).hash, '#maturidade');
     assert.equal(await page.locator('.menu').getAttribute('aria-expanded'), 'false');
+    assert.equal(await page.locator('#navlinks details[open]').count(), 0);
     for (const width of [360, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `overflow em ${width}px`);

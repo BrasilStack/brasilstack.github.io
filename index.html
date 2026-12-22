@@ -1,157 +1,78 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071c4d">
-  <meta name="description" content="BrasilStack: uma iniciativa independente para construir infraestrutura digital reutilizável para sistemas empresariais no Brasil.">
-  <title>BrasilStack — infraestrutura digital para o Brasil</title>
-  <link rel="icon" href="assets/brand/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrasilStack — Infraestrutura digital aberta</title>
+<meta name="description" content="Iniciativa independente em desenvolvimento para infraestrutura digital reutilizável para sistemas empresariais no Brasil.">
+<link rel="icon" href="assets/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/accessibility.css">
+<script src="assets/js/app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="BrasilStack, início">
-      <img src="assets/brand/logo.svg" width="42" height="42" alt="">
-      <span>BrasilStack</span>
-    </a>
-    <nav aria-label="Navegação principal">
-      <a href="#visao">Visão</a>
-      <a href="#frentes">Frentes</a>
-      <a href="#principios">Princípios</a>
-      <a class="nav-cta" href="https://github.com/BrasilStack">GitHub <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
-
-  <main id="conteudo">
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> Iniciativa independente · em desenvolvimento</p>
-        <h1 id="hero-title">Software empresarial precisa entender <em>o Brasil.</em></h1>
-        <p class="hero-lede">A BrasilStack propõe uma base reutilizável para contratos, dados e regras que sistemas empresariais brasileiros precisam compartilhar.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#visao">Conheça a proposta <span aria-hidden="true">↓</span></a>
-          <a class="button button-quiet" href="https://github.com/BrasilStack">Organização no GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-        <p class="hero-note">Projeto em construção. Os componentes ainda não devem ser usados para decisões ou operações reais.</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="orbit orbit-three"></div>
-        <div class="core-mark"><img src="assets/brand/logo.svg" alt=""></div>
-        <span class="node node-contract">contratos</span>
-        <span class="node node-data">dados</span>
-        <span class="node node-rules">regras</span>
-        <span class="node node-evidence">evidências</span>
-        <span class="art-caption">Uma base comum.<br>Vários domínios.</span>
-      </div>
-      <div class="hero-index" aria-hidden="true"><span>01</span><span class="index-line"></span><span>BR</span></div>
-    </section>
-
-    <section class="intro section-wrap" id="visao" aria-labelledby="vision-title">
-      <div class="section-kicker"><span>01</span> A proposta</div>
-      <div class="intro-content">
-        <h2 id="vision-title">Construir peças comuns para quem constrói sistemas no Brasil.</h2>
-        <div class="intro-aside">
-          <p>Particularidades brasileiras aparecem em muitos produtos ao mesmo tempo: identificadores, dinheiro, documentos, integrações e regras por jurisdição e vigência.</p>
-          <p>A proposta é organizar essas peças em componentes pequenos, documentados e verificáveis, para que cada equipe possa compor soluções com mais clareza.</p>
-        </div>
-      </div>
-      <div class="principle-strip" aria-label="Características propostas">
-        <div><span class="strip-number">A</span><span>Contratos<br>interoperáveis</span></div>
-        <div><span class="strip-number">B</span><span>Regras com<br>proveniência</span></div>
-        <div><span class="strip-number">C</span><span>Cálculo<br>determinístico</span></div>
-        <div><span class="strip-number">D</span><span>Integrações<br>simuláveis</span></div>
-      </div>
-    </section>
-
-    <section class="domains" id="frentes" aria-labelledby="domains-title">
-      <div class="section-wrap">
-        <div class="section-heading">
-          <div>
-            <div class="section-kicker"><span>02</span> Mapa do ecossistema</div>
-            <h2 id="domains-title">Frentes que podem compartilhar a mesma base.</h2>
-          </div>
-          <p>Estas áreas formam um roadmap de trabalho. Um nome aqui não significa que exista um produto pronto ou um repositório público.</p>
-        </div>
-        <div class="domain-grid">
-          <article class="domain-card domain-featured">
-            <span class="domain-number">01 / FUNDAÇÃO</span>
-            <h3>Plataforma</h3>
-            <p>Contratos, tipos fundamentais, dados de referência e motor de regras.</p>
-            <div class="tag-list"><span>especificacoes</span><span>nucleo</span><span>dados</span><span>regras</span></div>
-            <span class="card-mark" aria-hidden="true">↗</span>
-          </article>
-          <article class="domain-card">
-            <span class="domain-number">02 / TRIBUTAÇÃO</span>
-            <h3>Fiscal e tributário</h3>
-            <p>Modelos, documentos e cenários tributários com evidências e parâmetros explícitos.</p>
-            <div class="tag-list"><span>tributario</span><span>reforma-tributaria</span><span>fiscal</span><span>sped</span></div>
-            <span class="card-mark" aria-hidden="true">↗</span>
-          </article>
-          <article class="domain-card">
-            <span class="domain-number">03 / OPERAÇÃO</span>
-            <h3>Operação empresarial</h3>
-            <p>Obrigações, contabilidade, finanças, trabalho e integrações em modo de teste.</p>
-            <div class="tag-list"><span>obrigacoes</span><span>contabil</span><span>financeiro</span><span>esocial</span></div>
-            <span class="card-mark" aria-hidden="true">↗</span>
-          </article>
-          <article class="domain-card">
-            <span class="domain-number">04 / CONFIANÇA</span>
-            <h3>Jurídico e conformidade</h3>
-            <p>Fluxos orientados por fontes, com revisão humana e trilhas auditáveis.</p>
-            <div class="tag-list"><span>juridico</span><span>societario</span><span>conformidade</span><span>auditoria</span></div>
-            <span class="card-mark" aria-hidden="true">↗</span>
-          </article>
-          <article class="domain-card">
-            <span class="domain-number">05 / INTEROPERABILIDADE</span>
-            <h3>Serviços e integrações</h3>
-            <p>Conectores e ferramentas que mantêm transporte e credenciais fora do domínio.</p>
-            <div class="tag-list"><span>governo</span><span>cadastros</span><span>simuladores</span><span>cli</span></div>
-            <span class="card-mark" aria-hidden="true">↗</span>
-          </article>
-          <article class="domain-card">
-            <span class="domain-number">06 / EXPANSÃO</span>
-            <h3>Outros domínios</h3>
-            <p>Modelos para setores e processos que também dependem de regras brasileiras.</p>
-            <div class="tag-list"><span>comercio-exterior</span><span>ambiental</span><span>imobiliario</span><span>inteligencia-artificial</span></div>
-            <span class="card-mark" aria-hidden="true">↗</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="principles section-wrap" id="principios" aria-labelledby="principles-title">
-      <div class="section-kicker"><span>03</span> Como queremos trabalhar</div>
-      <div class="principles-layout">
-        <h2 id="principles-title">Confiança começa com limites claros.</h2>
-        <div class="principles-list">
-          <article><span>01</span><div><h3>Fonte antes de regra</h3><p>Informações regulatórias precisam apontar para sua origem, jurisdição e vigência.</p></div></article>
-          <article><span>02</span><div><h3>Resultado explicável</h3><p>Componentes determinísticos devem registrar entradas, versão, premissas e resultado.</p></div></article>
-          <article><span>03</span><div><h3>Teste antes de produção</h3><p>Mocks e dados sintéticos ajudam a validar integrações sem transmitir documentos reais.</p></div></article>
-          <article><span>04</span><div><h3>Revisão humana</h3><p>Software pode apoiar o trabalho especializado; não substitui aprovação jurídica, contábil ou técnica.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="closing" aria-labelledby="closing-title">
-      <div class="section-wrap closing-inner">
-        <div class="closing-copy">
-          <p class="eyebrow">BrasilStack · projeto independente</p>
-          <h2 id="closing-title">Uma infraestrutura melhor começa com colaboração.</h2>
-          <p>Conheça a organização e acompanhe a evolução das propostas e dos repositórios.</p>
-        </div>
-        <a class="button button-light" href="https://github.com/BrasilStack">Visitar BrasilStack no GitHub <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer section-wrap">
-    <a class="footer-brand" href="#inicio"><img src="assets/brand/logo.svg" width="30" height="30" alt=""><span>BrasilStack</span></a>
-    <p>Iniciativa independente, em desenvolvimento. Sem vínculo com órgãos públicos.</p>
-    <a href="#inicio">Voltar ao topo ↑</a>
-  </footer>
-</body>
-</html>
+<a class="skip-link" href="#inicio">Pular para o conteúdo</a>
+<header class="nav"><div class="wrap navbar">
+<a class="brand" href="#inicio" aria-label="BrasilStack, início"><img src="assets/brand/logo.svg" alt="" width="40" height="40"><span>Brasil<span>Stack</span></span></a>
+<button class="menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navlinks">Menu</button>
+<nav id="navlinks" aria-label="Navegação principal"><a href="#missao">Sobre</a><a href="#projetos">Projetos</a><a href="#arquitetura">Arquitetura</a><a href="#roadmap">Roadmap</a><a href="#comunidade" class="navcta">Comunidade</a></nav>
+</div></header>
+<main id="inicio">
+<section class="hero">
+<div class="wrap hero-inner">
+<div class="hero-copy">
+<p class="eyebrow"><span class="mini-mark"></span> Infraestrutura digital aberta</p>
+<h1>Menos complexidade.<br>Mais <em>Brasil.</em></h1>
+<p class="intro">A BrasilStack propõe transformar a complexidade regulatória brasileira em software reutilizável, interoperável e auditável. Uma base comum para construir o próximo sistema, em vez de reinventar o mesmo.</p>
+<div class="actions"><a class="btn primary" href="#projetos">Explorar projetos</a><a class="btn outline" href="#comunidade">Conheça a iniciativa</a></div>
+</div>
+<div class="hero-art" aria-label="Símbolo BrasilStack: camadas de infraestrutura nas cores do Brasil">
+<div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+<div class="art-grid"></div>
+<div class="stack"><div class="plate back"></div><div class="plate middle"></div><div class="plate front"><span></span></div></div>
+<div class="art-caption"><span>REGRAS</span><span>CONTRATOS</span><span>INTEGRAÇÕES</span></div>
+</div>
+</div>
+<div class="wrap hero-bottom"><span>Feita para quem constrói software no Brasil.</span><div><i></i><i></i><i></i><i></i></div></div>
+</section>
+<section class="section about" id="missao">
+<div class="wrap split">
+<div><p class="kicker">Nossa missão</p><h2>A complexidade é coletiva.<br> A solução também pode ser.</h2>
+<p class="lead">Empresas enfrentam desafios semelhantes ao interpretar normas, emitir documentos, manter integrações e acompanhar obrigações. A BrasilStack propõe uma infraestrutura comum para resolver esses problemas de forma colaborativa.</p>
+</div>
+<div class="principles"><article><span class="symbol">01</span><div><h3>Compartilhar o que é comum</h3><p>Contratos, validações e componentes reutilizáveis.</p></div></article><article><span class="symbol">02</span><div><h3>Rastrear o que muda</h3><p>Fontes, versões, vigência e evidências verificáveis.</p></div></article><article><span class="symbol">03</span><div><h3>Integrar com segurança</h3><p>Interfaces abertas, testes e proteção de dados.</p></div></article></div>
+</div></section>
+<section id="projetos" class="section projects">
+<div class="wrap">
+<div class="section-intro"><div><p class="kicker">Catálogo de projetos</p><h2>Um ecossistema. Muitos domínios.</h2></div><p>Explore os componentes previstos para o ambiente empresarial brasileiro. O catálogo é um plano de desenvolvimento, não uma lista de produtos em produção.</p></div>
+<div class="controls"><label for="search" class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span class="visually-hidden">Buscar projeto por nome, assunto ou domínio</span><input id="search" type="search" placeholder="Buscar projeto, assunto ou domínio..." autocomplete="off"></label><label class="filter"><span>Domínio</span><select id="category"><option value="">Todos os domínios</option></select></label></div>
+<div class="results-line"><span id="result-count" aria-live="polite"></span><span>Roadmap · projetos em desenvolvimento</span></div>
+<div class="project-grid" id="project-grid"></div>
+<div class="center"><button class="btn secondary" id="more">Ver todos os projetos</button></div>
+<noscript><p>Ative JavaScript para consultar o catálogo interativo.</p></noscript>
+</div></section>
+<section id="arquitetura" class="section architecture"><div class="wrap">
+<p class="kicker light">Arquitetura de referência</p><div class="section-intro"><h2>Do texto normativo<br>à execução auditável.</h2><p>Bibliotecas antes de serviços. Regras determinísticas antes de decisões automatizadas. Cada resultado precisa ter uma explicação verificável.</p></div>
+<div class="pipeline">
+<article><span class="pipe-index">01</span><h3>Fontes e evidências</h3><p>Fontes, jurisdição, vigência e versões registradas.</p><code>legislacao · dados</code></article>
+<article><span class="pipe-index">02</span><h3>Regras como código</h3><p>Modelagem, vigência, testes e revisão especializada.</p><code>regras · tributario</code></article>
+<article><span class="pipe-index">03</span><h3>Componentes abertos</h3><p>Contratos, SDKs, bibliotecas e conectores.</p><code>especificacoes · governo</code></article>
+<article><span class="pipe-index">04</span><h3>Sistemas empresariais</h3><p>Integração aos ERPs, fintechs e plataformas B2B.</p><code>APIs · eventos</code></article>
+</div>
+<div class="architecture-note">Uma regra só deve ser disponibilizada para uso real após validação das fontes, testes e revisão humana qualificada.</div>
+</div></section>
+<section id="roadmap" class="section"><div class="wrap">
+<div class="section-intro"><div><p class="kicker">Roadmap</p><h2>Começar pela base.<br>Evoluir por incrementos.</h2></div><p>Quatro ondas propostas, organizadas por dependências técnicas. As etapas não representam entregas já concluídas.</p></div>
+<div class="roadmap">
+<article><span class="wave">Onda 0</span><h3>Fundação tecnológica</h3><p>Governança, especificações, núcleo, dados e legislação.</p><span class="roadmeta">Contratos · referências · tipos</span></article>
+<article><span class="wave">Onda 1</span><h3>Regulação e tributação</h3><p>Motor de regras, reforma tributária, fiscal e obrigações.</p><span class="roadmeta">Regras · simulações · validação</span></article>
+<article><span class="wave">Onda 2</span><h3>Integrações</h3><p>Conectores, assinaturas, SPED, segurança e portal.</p><span class="roadmeta">APIs · testes · documentação</span></article>
+<article><span class="wave">Onda 3</span><h3>Expansão</h3><p>Jurídico, trabalho, finanças, comércio exterior e IA.</p><span class="roadmeta">Domínios · comunidade · padrões</span></article>
+</div></div></section>
+<section id="comunidade" class="section community"><div class="wrap community-inner">
+<div><p class="kicker light">Construa com a comunidade</p><h2>A infraestrutura que o Brasil precisa<br> começa com colaboração.</h2><p>Desenvolvedores, profissionais fiscais, contadores, juristas e pesquisadores podem contribuir com propostas, casos de teste e conhecimento de domínio.</p></div>
+<div class="contribution"><h3>Como participar</h3><ol><li>Encontre um domínio no catálogo.</li><li>Identifique uma necessidade ou requisito verificável.</li><li>Prepare especificações, fontes e casos de teste.</li></ol><a class="btn primary" href="https://github.com/BrasilStack">Visitar a organização GitHub</a><p class="small">A organização está no GitHub. Os repositórios estão privados e em desenvolvimento; o catálogo apresenta frentes de trabalho, não produtos em produção.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap footer-inner"><div><a class="brand" href="#inicio"><img src="assets/brand/logo.svg" alt="" width="38" height="38"><span>Brasil<span>Stack</span></span></a><p>Proposta de infraestrutura digital para empresas brasileiras.</p></div><div class="foot-note">Iniciativa independente, sem vínculo com órgãos públicos. Não substitui revisão jurídica, tributária ou contábil qualificada.</div><div class="foot-links"><a href="#projetos">Projetos</a><a href="#arquitetura">Arquitetura</a><a href="#inicio">Voltar ao início</a></div></div></footer>
+<dialog id="detail" aria-labelledby="detail-name"><div class="dialog-inner"><button class="close" type="button" aria-label="Fechar detalhes">×</button><p class="kicker" id="detail-area"></p><h2 id="detail-name"></h2><p id="detail-desc"></p><div class="detail-meta"><strong>Repositório</strong><code id="detail-repo"></code><strong>Estado</strong><span>Privado e em desenvolvimento — não representa disponibilidade em produção.</span></div><p class="small">A implementação dependerá de especificações, fontes oficiais, testes e revisão quando aplicável.</p><button class="btn secondary close-button" type="button">Fechar</button></div></dialog>
+</body></html>

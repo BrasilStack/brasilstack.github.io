@@ -1,17 +1,19 @@
-# Site institucional BrasilStack
+# BrasilStack — site institucional
 
-Site estático da organização BrasilStack, publicado em `https://brasilstack.github.io` pelo GitHub Pages.
+Site da organização em [brasilstack.github.io](https://brasilstack.github.io/), publicado pelo GitHub Pages a partir de `main` e da raiz deste repositório.
 
-## Publicação
+## Executar localmente
 
-O repositório especial da organização é `BrasilStack/brasilstack.github.io`. O site usa a branch `main` e a pasta raiz como fonte de publicação; não precisa de build ou dependências externas.
+```sh
+python3 -m http.server 8080
+```
+
+Abra `http://localhost:8080`. O site usa HTML, CSS e JavaScript sem dependências de runtime ou serviços externos.
 
 ## Conteúdo
 
-O site apresenta a visão e as frentes planejadas do ecossistema. Os nomes de projetos são um roadmap; não indicam que os repositórios privados estejam disponíveis ao público nem que exista produto pronto.
-
-O site não coleta dados, não usa analytics e não oferece cálculo ou orientação regulatória.
+O catálogo interativo reúne 42 frentes previstas. Os repositórios existem na organização, estão privados e em desenvolvimento; o catálogo não representa produtos disponíveis em produção. O site não coleta dados nem oferece cálculos ou orientação regulatória.
 
 ## Identidade visual
 
-Os assets SVG em `assets/brand/` vêm do pacote local de identidade BrasilStack. A fonte é a pilha nativa do sistema, sem serviços de terceiros.
+O layout segue o baseline `brasilstack-site/site/`: slogan “Menos complexidade. Mais Brasil.”, paleta institucional, símbolo vetorial, catálogo, arquitetura, roadmap e comunidade.

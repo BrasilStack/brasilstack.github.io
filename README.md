@@ -12,7 +12,21 @@ Abra `http://localhost:8080`. O site usa HTML, CSS e JavaScript sem dependência
 
 ## Conteúdo
 
-O catálogo interativo reúne 42 frentes previstas. Os repositórios existem na organização, estão privados e em desenvolvimento; o catálogo não representa produtos disponíveis em produção. O site não coleta dados nem oferece cálculos ou orientação regulatória.
+O portal apresenta princípios e governança propostos, adoção por empresas, participação, patrocínio, liderança, ciclo de maturidade e a central de documentação. Não anuncia pessoas, patrocinadores ou estruturas não confirmadas. O catálogo interativo reúne 42 frentes previstas. Os repositórios e documentos estão privados e em desenvolvimento; o catálogo não representa produtos disponíveis em produção. O site não coleta dados nem oferece cálculos ou orientação regulatória.
+
+## Verificações
+
+Node.js 22 e Chromium são usados somente no desenvolvimento/CI:
+
+```sh
+npm ci
+npx playwright install chromium
+npm run check:js
+npm test
+npm audit --audit-level=high
+```
+
+O workflow `.github/workflows/quality.yml` executa os checks em push, pull request e execução manual; não publica o Pages.
 
 ## Identidade visual
 

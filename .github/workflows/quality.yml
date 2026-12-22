@@ -1,0 +1,33 @@
+name: Qualidade do site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Instalar dependências bloqueadas
+        run: npm ci
+      - name: Verificar JavaScript
+        run: npm run check:js
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Executar validações de portal
+        run: npm test

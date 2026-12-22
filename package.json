@@ -1,0 +1,14 @@
+{
+  "name": "brasilstack-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/site.spec.cjs",
+    "check:js": "node --check assets/js/app.js && node --check tests/site.spec.cjs",
+    "check": "node --check assets/js/app.js && npm test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "playwright": "^1.66.1"
+  }
+}

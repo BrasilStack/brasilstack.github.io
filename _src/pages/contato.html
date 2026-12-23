@@ -1,0 +1,41 @@
+<!--{"path":"/contato/","title":"Contato — BrasilStack","description":"Conte seu caso à BrasilStack: integração, reforma tributária, acompanhamento, ferramentas com IA ou contribuição.","scripts":["contato"]}-->
+<section class="page-head"><div class="wrap"><h1>Conte o que você precisa resolver</h1><p>Não precisa usar termos técnicos. Monte sua mensagem para o WhatsApp ou peça retorno por e-mail.</p><div class="actions"><a class="btn outline" href="{{whatsapp}}" target="_blank" rel="noopener">Ir direto para o WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a><a class="btn outline" href="{{formulario}}" target="_blank" rel="noopener">Prefiro retorno por e-mail<span class="visually-hidden"> (abre em nova aba)</span></a></div></div></section>
+<section class="section"><div class="wrap two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+<form class="contact-form" id="contact-form" hidden>
+<div class="field"><label for="nome">Seu nome (opcional)</label><input id="nome" name="nome" autocomplete="name" maxlength="80"></div>
+<fieldset class="choices"><legend>Você fala em nome de</legend><div>
+<label><input type="radio" name="perfil" value="software"><span>ERP ou software house</span></label>
+<label><input type="radio" name="perfil" value="contabilidade"><span>Contabilidade</span></label>
+<label><input type="radio" name="perfil" value="financeiro"><span>Fintech ou banco</span></label>
+<label><input type="radio" name="perfil" value="empresa"><span>Outra empresa</span></label>
+<label><input type="radio" name="perfil" value="especialista"><span>Especialista ou pesquisa</span></label>
+</div></fieldset>
+<div class="field"><label for="interesse">O que você procura</label><select id="interesse" name="interesse">
+<option value="conhecer">Entender melhor a iniciativa</option>
+<option value="reforma">Preparar sistemas para a reforma tributária</option>
+<option value="tecnica">Avaliar a tecnologia com minha equipe</option>
+<option value="acompanhamento">Implantação ou suporte acompanhado</option>
+<option value="ia">Ferramentas com IA</option>
+<option value="projeto">Sugerir prioridade ou projeto</option>
+<option value="contribuir">Contribuir ou apoiar</option>
+</select></div>
+<div class="field"><label for="contexto">Conte um pouco do contexto</label><textarea id="contexto" name="contexto" rows="6" maxlength="2000" required minlength="20" aria-describedby="contexto-ajuda" placeholder="Ex.: temos três sistemas que calculam impostos e queremos saber por onde começar."></textarea><p class="note" id="contexto-ajuda" style="margin-top:6px">Não inclua nome de clientes, documentos ou dados pessoais.</p></div>
+</form>
+<div>
+<h2 style="font-size:24px;margin-bottom:16px">Sua mensagem</h2>
+<p class="preview" id="preview">Preencha as respostas para montar a mensagem, ou escreva diretamente pelo WhatsApp.</p>
+<p class="notice" style="margin:16px 0"><strong>Nada é enviado por esta página.</strong> O WhatsApp abre com a mensagem pronta, e você confirma o envio por lá. O site não guarda suas respostas.</p>
+<div class="actions"><a class="btn primary" id="send" href="{{whatsapp}}" target="_blank" rel="noopener">Enviar pelo WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a><button class="btn secondary" type="button" id="copy" hidden>Copiar mensagem</button></div>
+<p class="note" id="form-status" role="status" style="margin-top:12px"></p>
+<p class="note" style="margin-top:12px">Não usa WhatsApp? <a class="link" href="{{formulario}}" target="_blank" rel="noopener">Responda ao formulário<span class="visually-hidden"> (abre em nova aba)</span></a> e receba o retorno por e-mail. Ele fica no Google Forms, onde as respostas são guardadas.</p>
+<p class="note" style="margin-top:12px">Prefere uma discussão aberta? <a class="link" id="send-public" href="{{contatoPublico}}" target="_blank" rel="noopener">Publique no GitHub<span class="visually-hidden"> (abre em nova aba)</span></a>. A mensagem ficará visível para todos e exige uma conta. Seu nome não é incluído.</p>
+</div>
+</div></section>
+<section class="section tint"><div class="wrap two">
+<div class="head"><h2>Antes de enviar</h2></div>
+<dl class="facts">
+<div><dt>O que ajuda</dt><dd>Qual processo dá trabalho, quais tipos de sistema participam e o que mudaria se ele funcionasse bem.</dd></div>
+<div><dt>Suporte e atendimento próximo</dt><dd>Estão em formação. Ainda não há planos, preços ou prazos publicados.</dd></div>
+<div><dt>Falha de segurança</dt><dd>Use o <a class="link" href="https://github.com/BrasilStack/.github/security/advisories/new">canal privado</a>. Não publique detalhes.</dd></div>
+</dl>
+</div></section>

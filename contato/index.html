@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071c4d">
+<title>Contato — BrasilStack</title>
+<meta name="description" content="Conte seu caso à BrasilStack: integração, reforma tributária, acompanhamento, ferramentas com IA ou contribuição.">
+<link rel="canonical" href="https://brasilstack.com.br/contato/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="BrasilStack">
+<meta property="og:title" content="Contato — BrasilStack">
+<meta property="og:description" content="Conte seu caso à BrasilStack: integração, reforma tributária, acompanhamento, ferramentas com IA ou contribuição.">
+<meta property="og:url" content="https://brasilstack.com.br/contato/">
+<meta property="og:image" content="https://brasilstack.com.br/assets/brand/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BrasilStack — Menos complexidade. Mais Brasil.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/nav.js" defer></script>
+<script src="/assets/js/contato.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav"><div class="wrap navbar">
+<a class="brand" href="/" aria-label="BrasilStack, início"><img src="/assets/brand/logo.svg" alt="" width="38" height="38"><span>Brasil<span>Stack</span></span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+<nav id="navlinks" aria-label="Navegação principal"><a href="/solucoes/">Soluções</a><a href="/reforma-tributaria/">Reforma tributária</a><a href="/tecnologia/">Tecnologia</a><a href="/projetos/">Projetos</a><a href="/sobre/">Sobre</a><a class="nav-contact" href="/contato/" aria-current="page">Contato</a></nav>
+</div></header>
+<main id="conteudo" tabindex="-1">
+<section class="page-head"><div class="wrap"><h1>Conte o que você precisa resolver</h1><p>Não precisa usar termos técnicos. Monte sua mensagem para o WhatsApp ou peça retorno por e-mail.</p><div class="actions"><a class="btn outline" href="https://wa.me/5519997543327" target="_blank" rel="noopener">Ir direto para o WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a><a class="btn outline" href="https://forms.gle/bVD7pgPTMs8nhN8Z7" target="_blank" rel="noopener">Prefiro retorno por e-mail<span class="visually-hidden"> (abre em nova aba)</span></a></div></div></section>
+<section class="section"><div class="wrap two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+<form class="contact-form" id="contact-form" hidden>
+<div class="field"><label for="nome">Seu nome (opcional)</label><input id="nome" name="nome" autocomplete="name" maxlength="80"></div>
+<fieldset class="choices"><legend>Você fala em nome de</legend><div>
+<label><input type="radio" name="perfil" value="software"><span>ERP ou software house</span></label>
+<label><input type="radio" name="perfil" value="contabilidade"><span>Contabilidade</span></label>
+<label><input type="radio" name="perfil" value="financeiro"><span>Fintech ou banco</span></label>
+<label><input type="radio" name="perfil" value="empresa"><span>Outra empresa</span></label>
+<label><input type="radio" name="perfil" value="especialista"><span>Especialista ou pesquisa</span></label>
+</div></fieldset>
+<div class="field"><label for="interesse">O que você procura</label><select id="interesse" name="interesse">
+<option value="conhecer">Entender melhor a iniciativa</option>
+<option value="reforma">Preparar sistemas para a reforma tributária</option>
+<option value="tecnica">Avaliar a tecnologia com minha equipe</option>
+<option value="acompanhamento">Implantação ou suporte acompanhado</option>
+<option value="ia">Ferramentas com IA</option>
+<option value="projeto">Sugerir prioridade ou projeto</option>
+<option value="contribuir">Contribuir ou apoiar</option>
+</select></div>
+<div class="field"><label for="contexto">Conte um pouco do contexto</label><textarea id="contexto" name="contexto" rows="6" maxlength="2000" required minlength="20" aria-describedby="contexto-ajuda" placeholder="Ex.: temos três sistemas que calculam impostos e queremos saber por onde começar."></textarea><p class="note" id="contexto-ajuda" style="margin-top:6px">Não inclua nome de clientes, documentos ou dados pessoais.</p></div>
+</form>
+<div>
+<h2 style="font-size:24px;margin-bottom:16px">Sua mensagem</h2>
+<p class="preview" id="preview">Preencha as respostas para montar a mensagem, ou escreva diretamente pelo WhatsApp.</p>
+<p class="notice" style="margin:16px 0"><strong>Nada é enviado por esta página.</strong> O WhatsApp abre com a mensagem pronta, e você confirma o envio por lá. O site não guarda suas respostas.</p>
+<div class="actions"><a class="btn primary" id="send" href="https://wa.me/5519997543327" target="_blank" rel="noopener">Enviar pelo WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a><button class="btn secondary" type="button" id="copy" hidden>Copiar mensagem</button></div>
+<p class="note" id="form-status" role="status" style="margin-top:12px"></p>
+<p class="note" style="margin-top:12px">Não usa WhatsApp? <a class="link" href="https://forms.gle/bVD7pgPTMs8nhN8Z7" target="_blank" rel="noopener">Responda ao formulário<span class="visually-hidden"> (abre em nova aba)</span></a> e receba o retorno por e-mail. Ele fica no Google Forms, onde as respostas são guardadas.</p>
+<p class="note" style="margin-top:12px">Prefere uma discussão aberta? <a class="link" id="send-public" href="https://github.com/BrasilStack/.github/issues/new?template=contato.yml" target="_blank" rel="noopener">Publique no GitHub<span class="visually-hidden"> (abre em nova aba)</span></a>. A mensagem ficará visível para todos e exige uma conta. Seu nome não é incluído.</p>
+</div>
+</div></section>
+<section class="section tint"><div class="wrap two">
+<div class="head"><h2>Antes de enviar</h2></div>
+<dl class="facts">
+<div><dt>O que ajuda</dt><dd>Qual processo dá trabalho, quais tipos de sistema participam e o que mudaria se ele funcionasse bem.</dd></div>
+<div><dt>Suporte e atendimento próximo</dt><dd>Estão em formação. Ainda não há planos, preços ou prazos publicados.</dd></div>
+<div><dt>Falha de segurança</dt><dd>Use o <a class="link" href="https://github.com/BrasilStack/.github/security/advisories/new">canal privado</a>. Não publique detalhes.</dd></div>
+</dl>
+</div></section>
+</main>
+<footer><div class="wrap footer-inner">
+<div><a class="brand" href="/"><img src="/assets/brand/logo.svg" alt="" width="34" height="34"><span>Brasil<span>Stack</span></span></a><p>Infraestrutura de software reutilizável para empresas brasileiras.</p></div>
+<nav aria-label="Rodapé"><ul><li><a href="/solucoes/">Soluções</a></li><li><a href="/reforma-tributaria/">Reforma tributária</a></li><li><a href="/tecnologia/">Tecnologia</a></li><li><a href="/projetos/">Projetos</a></li><li><a href="/sobre/">Sobre</a></li><li><a href="/contato/">Contato</a></li></ul>
+<ul><li><a href="https://wa.me/5519997543327">WhatsApp</a></li><li><a href="https://github.com/BrasilStack">GitHub</a></li><li><a href="https://github.com/BrasilStack/.github/blob/main/CONTRIBUTING.md">Como contribuir</a></li><li><a href="https://github.com/BrasilStack/.github/blob/main/CODE_OF_CONDUCT.md">Código de conduta</a></li><li><a href="https://github.com/BrasilStack/.github/security/advisories/new">Relatar vulnerabilidade</a></li></ul></nav>
+<p class="legal">Iniciativa independente em desenvolvimento, sem vínculo com órgãos públicos. O conteúdo não substitui orientação jurídica, tributária ou contábil.</p>
+</div></footer>
+</body>
+</html>

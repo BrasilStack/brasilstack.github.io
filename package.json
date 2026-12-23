@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/site.spec.cjs",
-    "check:js": "node --check assets/js/app.js && node --check assets/js/hero.js && node --check tests/site.spec.cjs",
-    "check": "node --check assets/js/app.js && node --check assets/js/hero.js && npm test"
+    "build": "node _src/build.mjs",
+    "build:check": "node _src/build.mjs --check",
+    "check:js": "for f in assets/js/*.js _src/build.mjs tests/*.cjs; do node --check \"$f\" || exit 1; done",
+    "test": "npm run -s build:check && node tests/site.spec.cjs",
+    "check": "npm run check:js && npm test"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

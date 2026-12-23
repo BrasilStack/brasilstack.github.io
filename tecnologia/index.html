@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071c4d">
+<title>Tecnologia — BrasilStack</title>
+<meta name="description" content="Como o motor de regras da BrasilStack decide, explica e recusa: vigência, jurisdição, evidência e aritmética decimal exata.">
+<link rel="canonical" href="https://brasilstack.com.br/tecnologia/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="BrasilStack">
+<meta property="og:title" content="Tecnologia — BrasilStack">
+<meta property="og:description" content="Como o motor de regras da BrasilStack decide, explica e recusa: vigência, jurisdição, evidência e aritmética decimal exata.">
+<meta property="og:url" content="https://brasilstack.com.br/tecnologia/">
+<meta property="og:image" content="https://brasilstack.com.br/assets/brand/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BrasilStack — Menos complexidade. Mais Brasil.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/nav.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav"><div class="wrap navbar">
+<a class="brand" href="/" aria-label="BrasilStack, início"><img src="/assets/brand/logo.svg" alt="" width="38" height="38"><span>Brasil<span>Stack</span></span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+<nav id="navlinks" aria-label="Navegação principal"><a href="/solucoes/">Soluções</a><a href="/reforma-tributaria/">Reforma tributária</a><a href="/tecnologia/" aria-current="page">Tecnologia</a><a href="/projetos/">Projetos</a><a href="/sobre/">Sobre</a><a class="nav-contact" href="/contato/">Contato</a></nav>
+</div></header>
+<main id="conteudo" tabindex="-1">
+<section class="page-head"><div class="wrap"><h1>Mesma entrada, mesma regra, mesma resposta</h1><p>O motor é determinístico, não executa código externo e explica cada decisão. Quando não há resposta segura, ele devolve um erro claro.</p></div></section>
+
+<section class="section"><div class="wrap two">
+<div class="head"><h2>A regra é um dado, com começo e fonte</h2><p>Ela declara onde vale, desde quando e em que se apoia. Mudar a regra não exige mudar o sistema.</p><p>O exemplo é fictício e segue a estrutura usada pelo motor em Go.</p></div>
+<pre class="code" tabindex="0" aria-label="Exemplo de regra em JSON">{
+  "id": "conferencia-exemplo",
+  <mark>"version": "2.0",</mark>
+  "jurisdiction": { "country": "BR", "level": "federal" },
+  <mark>"validFrom": "2026-07-01T00:00:00Z",</mark>
+  "validTo": null,
+  "status": "rascunho",
+  "when": {
+    "op": "gte",
+    "path": "valor",
+    "value": 1500.00
+  },
+  <mark>"evidence": [{ "id": "fonte-ficticia", … }]</mark>
+}</pre>
+</div></section>
+
+<section class="section tint"><div class="wrap two">
+<div class="head"><h2>Quando ele se recusa a responder</h2><p>Em assunto regulatório, um palpite silencioso custa mais caro que um erro visível.</p></div>
+<dl class="facts">
+<div><dt>Nenhuma regra em vigor</dt><dd>Devolve <code>RULE_NOT_FOUND</code>. Não usa a versão mais próxima nem estima.</dd></div>
+<div><dt>Duas regras ao mesmo tempo</dt><dd>Devolve <code>RULE_CONFLICT</code> e a lista das regras em conflito.</dd></div>
+<div><dt>Regra sem evidência</dt><dd>É recusada como <code>RULE_INVALID</code> antes de qualquer avaliação.</dd></div>
+<div><dt>Número impreciso</dt><dd>Valores de ponto flutuante são rejeitados. A comparação usa aritmética exata.</dd></div>
+</dl>
+</div></section>
+
+<section class="section"><div class="wrap two">
+<div class="head"><h2>Do texto da norma ao seu sistema</h2><p>Cada camada tem uma função e pode ser usada separadamente.</p><a class="link" href="/projetos/">Ver as dependências no mapa</a></div>
+<dl class="facts">
+<div><dt>Fontes</dt><dd>Registram origem, data de consulta, vigência e hash do documento. Projetos legislação e dados.</dd></div>
+<div><dt>Regras</dt><dd>Representam a condição em um formato fechado, que passa por revisão especializada. Projeto regras.</dd></div>
+<div><dt>Contratos</dt><dd>Definem como todo componente responde: resultado, erro, versão e explicação. Projeto especificações.</dd></div>
+<div><dt>Seu sistema</dt><dd>Consome bibliotecas ou APIs. A regra evolui sem exigir uma nova arquitetura.</dd></div>
+</dl>
+</div></section>
+
+<section class="section dark"><div class="wrap two">
+<div class="head"><h2>Segurança desde o desenho</h2><p>São os princípios adotados nos projetos. Ainda não há certificação nem auditoria externa.</p></div>
+<dl class="facts">
+<div><dt>Dados sintéticos</dt><dd>Testes e exemplos não usam dados reais de clientes.</dd></div>
+<div><dt>Credenciais fora do código</dt><dd>Certificados e chaves são sempre fornecidos pelo ambiente.</dd></div>
+<div><dt>Nada enviado sozinho</dt><dd>Nenhum documento é transmitido em produção automaticamente.</dd></div>
+<div><dt>Canal privado para falhas</dt><dd><a class="link" href="https://github.com/BrasilStack/.github/security/advisories/new">Relate vulnerabilidades com sigilo</a> pelo GitHub.</dd></div>
+</dl>
+</div></section>
+
+<section class="section"><div class="wrap"><div class="head" style="margin-bottom:0"><h2>Quer avaliar com a sua equipe técnica?</h2><p>Os repositórios de domínio ainda são privados. Conte o que você precisa avaliar e em qual contexto.</p><div class="actions"><a class="btn primary" href="/contato/?interesse=tecnica">Propor uma conversa técnica</a></div></div></div></section>
+</main>
+<footer><div class="wrap footer-inner">
+<div><a class="brand" href="/"><img src="/assets/brand/logo.svg" alt="" width="34" height="34"><span>Brasil<span>Stack</span></span></a><p>Infraestrutura de software reutilizável para empresas brasileiras.</p></div>
+<nav aria-label="Rodapé"><ul><li><a href="/solucoes/">Soluções</a></li><li><a href="/reforma-tributaria/">Reforma tributária</a></li><li><a href="/tecnologia/">Tecnologia</a></li><li><a href="/projetos/">Projetos</a></li><li><a href="/sobre/">Sobre</a></li><li><a href="/contato/">Contato</a></li></ul>
+<ul><li><a href="https://wa.me/5519997543327">WhatsApp</a></li><li><a href="https://github.com/BrasilStack">GitHub</a></li><li><a href="https://github.com/BrasilStack/.github/blob/main/CONTRIBUTING.md">Como contribuir</a></li><li><a href="https://github.com/BrasilStack/.github/blob/main/CODE_OF_CONDUCT.md">Código de conduta</a></li><li><a href="https://github.com/BrasilStack/.github/security/advisories/new">Relatar vulnerabilidade</a></li></ul></nav>
+<p class="legal">Iniciativa independente em desenvolvimento, sem vínculo com órgãos públicos. O conteúdo não substitui orientação jurídica, tributária ou contábil.</p>
+</div></footer>
+</body>
+</html>

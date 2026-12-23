@@ -1,0 +1,486 @@
+[
+ {
+  "repo": ".github",
+  "nome": "Institucional",
+  "area": "Institucional",
+  "descricao": "Perfil, governança e contribuição",
+  "onda": 0,
+  "dependencias": [],
+  "entregue": null
+ },
+ {
+  "repo": "especificacoes",
+  "nome": "Especificações",
+  "area": "Plataforma",
+  "descricao": "Contratos abertos, RFCs e padrões técnicos",
+  "onda": 0,
+  "dependencias": [],
+  "entregue": "Contrato de resultado em JSON Schema, com exemplos e testes."
+ },
+ {
+  "repo": "nucleo",
+  "nome": "Núcleo",
+  "area": "Plataforma",
+  "descricao": "Identificadores nacionais, tipos e valores monetários",
+  "onda": 0,
+  "dependencias": [
+   "especificacoes"
+  ],
+  "entregue": "Tipos em Go para CPF, CNPJ e dinheiro decimal exato."
+ },
+ {
+  "repo": "dados",
+  "nome": "Dados",
+  "area": "Plataforma",
+  "descricao": "Classificações e referências brasileiras",
+  "onda": 0,
+  "dependencias": [
+   "especificacoes",
+   "nucleo"
+  ],
+  "entregue": "Catálogo versionado com verificação de integridade offline."
+ },
+ {
+  "repo": "legislacao",
+  "nome": "Legislação",
+  "area": "Regulatório",
+  "descricao": "Fontes normativas, vigência e evidências",
+  "onda": 0,
+  "dependencias": [
+   "especificacoes"
+  ],
+  "entregue": "Modelo de proveniência: origem, vigência, versão e hash de cada fonte."
+ },
+ {
+  "repo": "regras",
+  "nome": "Regras",
+  "area": "Plataforma",
+  "descricao": "Motor de regras determinístico e auditável",
+  "onda": 1,
+  "dependencias": [
+   "especificacoes",
+   "legislacao",
+   "nucleo"
+  ],
+  "entregue": "Motor declarativo em Go, com vigência, jurisdição e explicação."
+ },
+ {
+  "repo": "tributario",
+  "nome": "Tributário",
+  "area": "Fiscal e tributário",
+  "descricao": "Modelagem, cálculo e apuração de tributos",
+  "onda": 1,
+  "dependencias": [
+   "regras",
+   "dados"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "reforma-tributaria",
+  "nome": "Reforma tributária",
+  "area": "Fiscal e tributário",
+  "descricao": "IBS, CBS, IS e regras de transição",
+  "onda": 1,
+  "dependencias": [
+   "tributario",
+   "legislacao"
+  ],
+  "entregue": "Protótipo de API e SDK sobre a calculadora oficial da Receita Federal."
+ },
+ {
+  "repo": "fiscal",
+  "nome": "Fiscal",
+  "area": "Fiscal e tributário",
+  "descricao": "NF-e, NFS-e e eventos fiscais eletrônicos",
+  "onda": 1,
+  "dependencias": [
+   "nucleo",
+   "dados",
+   "especificacoes"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "obrigacoes",
+  "nome": "Obrigações",
+  "area": "Regulatório",
+  "descricao": "Prazos, dependências e evidências",
+  "onda": 1,
+  "dependencias": [
+   "regras",
+   "legislacao"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "governo",
+  "nome": "Governo",
+  "area": "Integrações",
+  "descricao": "Conectores para serviços governamentais",
+  "onda": 2,
+  "dependencias": [
+   "especificacoes",
+   "nucleo"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "assinatura-digital",
+  "nome": "Assinatura digital",
+  "area": "Segurança",
+  "descricao": "Certificados, integridade e assinaturas",
+  "onda": 2,
+  "dependencias": [
+   "nucleo"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "simuladores",
+  "nome": "Simuladores",
+  "area": "Plataforma",
+  "descricao": "Ambientes de teste e integrações simuladas",
+  "onda": 2,
+  "dependencias": [
+   "especificacoes"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "sped",
+  "nome": "SPED",
+  "area": "Fiscal e tributário",
+  "descricao": "Escrituração digital e validações",
+  "onda": 2,
+  "dependencias": [
+   "fiscal",
+   "dados"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "retencoes",
+  "nome": "Retenções",
+  "area": "Fiscal e tributário",
+  "descricao": "Retenções de tributos e contribuições",
+  "onda": 2,
+  "dependencias": [
+   "tributario"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "incentivos-fiscais",
+  "nome": "Incentivos fiscais",
+  "area": "Fiscal e tributário",
+  "descricao": "Regimes especiais e elegibilidade",
+  "onda": 3,
+  "dependencias": [
+   "tributario",
+   "legislacao"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "contabil",
+  "nome": "Contábil",
+  "area": "Contabilidade e finanças",
+  "descricao": "Plano de contas, lançamentos e demonstrações",
+  "onda": 2,
+  "dependencias": [
+   "nucleo",
+   "dados"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "financeiro",
+  "nome": "Financeiro",
+  "area": "Contabilidade e finanças",
+  "descricao": "Pagamentos e integração bancária",
+  "onda": 3,
+  "dependencias": [
+   "governo",
+   "nucleo"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "patrimonial",
+  "nome": "Patrimonial",
+  "area": "Contabilidade e finanças",
+  "descricao": "Ativos e controle patrimonial",
+  "onda": 3,
+  "dependencias": [
+   "contabil"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "auditoria",
+  "nome": "Auditoria",
+  "area": "Regulatório",
+  "descricao": "Evidências, rastreabilidade e controles",
+  "onda": 2,
+  "dependencias": [
+   "especificacoes"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "trabalhista",
+  "nome": "Trabalhista",
+  "area": "Trabalho e previdência",
+  "descricao": "Jornada, folha de pagamento e rescisões",
+  "onda": 3,
+  "dependencias": [
+   "regras",
+   "legislacao"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "previdenciario",
+  "nome": "Previdenciário",
+  "area": "Trabalho e previdência",
+  "descricao": "Contribuições e obrigações previdenciárias",
+  "onda": 3,
+  "dependencias": [
+   "trabalhista"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "beneficios",
+  "nome": "Benefícios",
+  "area": "Trabalho e previdência",
+  "descricao": "Benefícios empresariais e trabalhistas",
+  "onda": 3,
+  "dependencias": [
+   "trabalhista"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "esocial",
+  "nome": "eSocial",
+  "area": "Trabalho e previdência",
+  "descricao": "Integrações e validações de eventos",
+  "onda": 3,
+  "dependencias": [
+   "trabalhista",
+   "governo"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "juridico",
+  "nome": "Jurídico",
+  "area": "Jurídico e societário",
+  "descricao": "Contratos e processos jurídicos",
+  "onda": 3,
+  "dependencias": [
+   "legislacao",
+   "regras"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "societario",
+  "nome": "Societário",
+  "area": "Jurídico e societário",
+  "descricao": "Constituição, alteração e encerramento empresarial",
+  "onda": 3,
+  "dependencias": [
+   "juridico",
+   "cadastros"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "conformidade",
+  "nome": "Conformidade",
+  "area": "Regulatório",
+  "descricao": "Controles e obrigações regulatórias",
+  "onda": 3,
+  "dependencias": [
+   "obrigacoes",
+   "auditoria"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "regulatorio",
+  "nome": "Regulatório",
+  "area": "Regulatório",
+  "descricao": "Normas setoriais e autoridades",
+  "onda": 3,
+  "dependencias": [
+   "legislacao",
+   "regras"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "cadastros",
+  "nome": "Cadastros",
+  "area": "Integrações",
+  "descricao": "Cadastros empresariais e registros",
+  "onda": 2,
+  "dependencias": [
+   "governo",
+   "nucleo"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "licitacoes",
+  "nome": "Licitações",
+  "area": "Integrações",
+  "descricao": "Contratações públicas e licitações",
+  "onda": 3,
+  "dependencias": [
+   "governo",
+   "legislacao"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "licenciamento",
+  "nome": "Licenciamento",
+  "area": "Regulatório",
+  "descricao": "Alvarás, autorizações e licenças",
+  "onda": 3,
+  "dependencias": [
+   "obrigacoes",
+   "governo"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "consumidor",
+  "nome": "Consumidor",
+  "area": "Jurídico e societário",
+  "descricao": "Relações de consumo e processos",
+  "onda": 3,
+  "dependencias": [
+   "juridico"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "protecao-de-dados",
+  "nome": "Proteção de dados",
+  "area": "Segurança",
+  "descricao": "Privacidade, minimização e consentimento",
+  "onda": 2,
+  "dependencias": [
+   "especificacoes"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "comercio-exterior",
+  "nome": "Comércio exterior",
+  "area": "Operações",
+  "descricao": "Importação, exportação e Siscomex",
+  "onda": 3,
+  "dependencias": [
+   "governo",
+   "dados"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "aduaneiro",
+  "nome": "Aduaneiro",
+  "area": "Operações",
+  "descricao": "Classificações e processos aduaneiros",
+  "onda": 3,
+  "dependencias": [
+   "comercio-exterior"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "ambiental",
+  "nome": "Ambiental",
+  "area": "Operações",
+  "descricao": "Licenciamento e obrigações ambientais",
+  "onda": 3,
+  "dependencias": [
+   "licenciamento"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "imobiliario",
+  "nome": "Imobiliário",
+  "area": "Operações",
+  "descricao": "Registros e obrigações imobiliárias",
+  "onda": 3,
+  "dependencias": [
+   "cadastros",
+   "juridico"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "documentos",
+  "nome": "Documentos",
+  "area": "Plataforma",
+  "descricao": "Geração e validação de documentos",
+  "onda": 2,
+  "dependencias": [
+   "assinatura-digital"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "cli",
+  "nome": "CLI",
+  "area": "Plataforma",
+  "descricao": "Ferramentas para desenvolvedores",
+  "onda": 2,
+  "dependencias": [
+   "especificacoes"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "inteligencia-artificial",
+  "nome": "Inteligência artificial",
+  "area": "Plataforma",
+  "descricao": "Pesquisa e análise regulatória assistida",
+  "onda": 3,
+  "dependencias": [
+   "legislacao",
+   "regras",
+   "auditoria"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "portal",
+  "nome": "Portal",
+  "area": "Plataforma",
+  "descricao": "Documentação, catálogo e exemplos",
+  "onda": 2,
+  "dependencias": [
+   "especificacoes"
+  ],
+  "entregue": null
+ },
+ {
+  "repo": "infraestrutura",
+  "nome": "Infraestrutura",
+  "area": "Plataforma",
+  "descricao": "Automação, CI e observabilidade",
+  "onda": 2,
+  "dependencias": [
+   "especificacoes"
+  ],
+  "entregue": null
+ }
+]

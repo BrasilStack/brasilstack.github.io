@@ -14,9 +14,25 @@ python3 -m http.server 8080
 
 Abra `http://localhost:8080`. O site usa HTML, CSS e JavaScript sem dependências de runtime ou serviços externos.
 
-## Conteúdo
+## Páginas
 
-O portal apresenta princípios e governança propostos, adoção por empresas, participação, patrocínio, liderança, ciclo de maturidade e a central de documentação. Não anuncia pessoas, patrocinadores ou estruturas não confirmadas. O catálogo interativo reúne 42 frentes previstas. Os repositórios e documentos estão privados e em desenvolvimento; o catálogo não representa produtos disponíveis em produção. O site não coleta dados nem oferece cálculos ou orientação regulatória.
+| Endereço | Conteúdo |
+|---|---|
+| `/` | Mensagem principal, públicos e demonstração de vigência |
+| `/solucoes/` | Situações por público, formas de trabalho e uso de IA |
+| `/reforma-tributaria/` | Protótipo sobre a calculadora oficial |
+| `/tecnologia/` | Como o motor decide, explica e recusa |
+| `/projetos/` | Mapa das 42 frentes, com situação e dependências |
+| `/sobre/` | Governança, maturidade e limites atuais |
+| `/contato/` | Formulário que abre a mensagem pronta no WhatsApp, com formulário do Google e GitHub como alternativas |
+
+Os HTML da raiz são gerados. Edite `_src/` e rode `npm run build`:
+
+- `_src/pages/`: conteúdo de cada página;
+- `_src/projetos.json`: catálogo, onda, dependências e situação;
+- `_src/site.json`: endereço do site e canais de contato. `whatsapp` leva só dígitos, com código do país e DDD; `formulario` é o link de resposta do Google Forms.
+
+O site não coleta dados; o formulário do Google abre em outra aba e guarda as respostas lá. Também não oferece cálculos ou orientação regulatória. As demonstrações usam regras fictícias, e o catálogo não representa produtos disponíveis em produção.
 
 ## Verificações
 
@@ -25,8 +41,7 @@ Node.js 22 e Chromium são usados somente no desenvolvimento/CI:
 ```sh
 npm ci
 npx playwright install chromium
-npm run check:js
-npm test
+npm run check
 npm audit --audit-level=high
 ```
 

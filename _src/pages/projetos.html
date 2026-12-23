@@ -1,0 +1,15 @@
+<!--{"path":"/projetos/","title":"Projetos — BrasilStack","description":"Mapa das 42 frentes da BrasilStack, com situação real e dependências entre fundação, regulação, integrações e expansão.","scripts":["mapa"]}-->
+<section class="page-head"><div class="wrap"><h1>{{total}} frentes, uma ordem de construção</h1><p>{{iniciadas}} já têm trabalho técnico iniciado e {{planejadas}} estão planejadas. Escolha um projeto para ver do que ele depende e o que ele torna possível.</p></div></section>
+<section class="section"><div class="wrap">
+<h2 class="visually-hidden">Mapa de projetos</h2>
+<div class="controls"><div class="field"><label for="search">Buscar</label><input id="search" type="search" placeholder="Ex.: folha, NF-e, privacidade" autocomplete="off"></div><div class="field"><label for="category">Área</label><select id="category"><option value="">Todas as áreas</option>{{areas}}</select></div></div>
+<p class="note" id="result-count" aria-live="polite" style="margin-bottom:20px">{{total}} projetos</p>
+<div class="map-legend"><span class="built">Iniciado</span><span>Planejado</span><span class="needs">Necessário antes</span><span class="enables">Depende do escolhido</span></div>
+<div class="detail" id="detail" aria-live="polite"><h3>Escolha um projeto no mapa</h3><p>Aqui aparecem a situação dele, o que precisa vir antes e o que ele torna possível.</p></div>
+<div class="map" id="mapa">
+{{mapa}}
+</div>
+<noscript><p class="note">Ative o JavaScript para buscar e ver as dependências.</p></noscript>
+{{dados}}
+</div></section>
+<section class="section tint"><div class="wrap"><div class="head" style="margin-bottom:0"><h2>Falta algo que você precisa?</h2><p>A ordem do mapa pode mudar com casos de uso bem descritos.</p><div class="actions"><a class="btn primary" href="/contato/?interesse=projeto">Sugerir uma prioridade</a></div></div></div></section>

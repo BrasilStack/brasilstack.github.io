@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/brand/badge-tipo.svg" alt="Tipo: Institucional"></p>
+
 # BrasilStack — site institucional
 
 Site da organização em [brasilstack.com.br](https://brasilstack.com.br/), publicado pelo GitHub Pages a partir de `main` e da raiz deste repositório.

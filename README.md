@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/brand/header.svg" alt="BrasilStack | Site institucional" width="100%"></p>
+
 <p align="center"><img src="assets/brand/badge-tipo.svg" alt="Tipo: Institucional"></p>
 
 # BrasilStack — site institucional

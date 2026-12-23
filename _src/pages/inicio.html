@@ -1,0 +1,70 @@
+<!--{"path":"/","title":"BrasilStack — Infraestrutura digital para empresas brasileiras","description":"Iniciativa independente que transforma regras, contratos e integrações brasileiras em software reutilizável e auditável.","scripts":["hero","vigencia","ancoras"]}-->
+<section class="hero">
+<div class="wrap hero-inner">
+<div>
+<h1>Menos complexidade.<br>Mais <em>Brasil.</em></h1>
+<p class="intro">Todo sistema empresarial no Brasil resolve os mesmos problemas: nota fiscal, tributos, folha, prazos. A BrasilStack constrói uma base comum para que isso seja feito uma vez, com fonte e versão registradas.</p>
+<div class="actions"><a class="btn primary" href="/contato/">Fale com a BrasilStack</a><a class="btn outline" href="#demonstracao">Ver como funciona</a></div>
+</div>
+<div class="hero-art" role="img" aria-label="Quatro sistemas ligados diretamente a quatro obrigações exigem 16 integrações. Com uma base comum entre eles, bastam 8 conexões.">
+<div class="art-status" aria-hidden="true"><span class="art-count">8</span><div class="art-text"><strong>conexões</strong><span>Uma base comum atende a todos.</span></div></div>
+<svg class="art-stage" viewBox="0 0 480 432" aria-hidden="true" focusable="false">
+<text class="art-row" x="0" y="14">Sistemas</text>
+<g class="art-wires"><path d="M54 70V360"/><path d="M178 70V360"/><path d="M302 70V360"/><path d="M426 70V360"/></g>
+<g class="art-packets"></g>
+<g class="art-base" transform="translate(240 215)"><rect x="-240" y="-36" width="480" height="72" rx="10"/><text y="-3">Base comum</text><text class="art-base-detail" y="19">regras · contratos · integrações</text></g>
+<g class="art-node"><rect x="0" y="26" width="108" height="44" rx="8"/><text x="54" y="53">ERP</text></g><g class="art-node"><rect x="124" y="26" width="108" height="44" rx="8"/><text x="178" y="53">Contábil</text></g><g class="art-node"><rect x="248" y="26" width="108" height="44" rx="8"/><text x="302" y="53">Fintech</text></g><g class="art-node"><rect x="372" y="26" width="108" height="44" rx="8"/><text x="426" y="53">E-commerce</text></g>
+<g class="art-node"><rect x="0" y="360" width="108" height="44" rx="8"/><text x="54" y="387">NF-e</text></g><g class="art-node"><rect x="124" y="360" width="108" height="44" rx="8"/><text x="178" y="387">eSocial</text></g><g class="art-node"><rect x="248" y="360" width="108" height="44" rx="8"/><text x="302" y="387">SPED</text></g><g class="art-node"><rect x="372" y="360" width="108" height="44" rx="8"/><text x="426" y="387">Tributos</text></g>
+<text class="art-row" x="0" y="428">Obrigações e regras</text>
+</svg>
+</div>
+</div>
+<div class="wrap hero-bottom"><span>Iniciativa independente, em desenvolvimento.</span><button class="motion-toggle" type="button" hidden>Pausar animação</button></div>
+</section>
+
+<section class="section" id="publicos"><div class="wrap two">
+<div class="head"><h2>O mesmo problema, visto de lugares diferentes</h2><p>Encontre a sua situação e veja onde uma base comum ajuda.</p></div>
+<ul class="rows">
+<li><a href="/solucoes/#software"><strong>Desenvolvo um ERP ou sistema</strong><span>Cada mudança de regra vira retrabalho na minha equipe.</span></a></li>
+<li><a href="/solucoes/#contabilidade"><strong>Trabalho com contabilidade</strong><span>Preciso explicar de onde veio cada número.</span></a></li>
+<li><a href="/solucoes/#financeiro"><strong>Atuo em fintech ou banco</strong><span>Tenho de integrar dados fiscais e cadastrais sem criar outro legado.</span></a></li>
+<li><a href="/solucoes/#empresa"><strong>Administro uma empresa</strong><span>Quero saber se meus sistemas vão acompanhar a reforma tributária.</span></a></li>
+<li><a href="/solucoes/#especialista"><strong>Sou especialista ou pesquiso o tema</strong><span>Conheço a norma e quero vê-la bem representada em software.</span></a></li>
+</ul>
+</div></section>
+
+<section class="section tint" id="demonstracao"><div class="wrap">
+<div class="head"><h2>A regra mudou. O sistema precisa saber quando.</h2><p>Mova a data e o valor. A mesma operação recebe respostas diferentes conforme a versão da regra em vigor, e o motivo sempre aparece.</p></div>
+<div class="demo" data-vigencia>
+<div class="demo-inputs">
+<div><label for="demo-data"><span>Data da operação</span><output for="demo-data" data-saida="data">agosto de 2026</output></label><input id="demo-data" type="range" min="0" max="13" value="9"></div>
+<div><label for="demo-valor"><span>Valor da operação</span><output for="demo-valor" data-saida="valor">R$ 1.200,00</output></label><input id="demo-valor" type="range" min="500" max="2000" step="50" value="1200"></div>
+</div>
+<div class="timeline">
+<div data-versao="nenhuma"><strong>Sem regra</strong>até dez. 2025</div>
+<div data-versao="1.0"><strong>Versão 1.0</strong>jan. a jun. 2026, a partir de R$ 1.000,00</div>
+<div data-versao="2.0" class="is-active"><strong>Versão 2.0</strong>desde jul. 2026, a partir de R$ 1.500,00</div>
+</div>
+<div class="demo-result" aria-live="polite">
+<p class="verdict" data-saida="veredito">A operação não precisa de conferência adicional.</p>
+<dl><div><dt>Regra aplicada</dt><dd data-saida="regra">conferencia-exemplo, versão 2.0</dd></div><div><dt>Motivo</dt><dd data-saida="motivo">R$ 1.200,00 é menor que R$ 1.500,00</dd></div><div><dt>Fonte</dt><dd data-saida="fonte">Exemplo fictício, sem valor legal</dd></div></dl>
+</div>
+</div>
+<p class="note">Regra inventada para demonstração. A página reproduz no navegador a lógica de vigência do nosso motor de regras, escrito em Go. <a class="link" href="/tecnologia/">Veja como o motor decide</a></p>
+</div></section>
+
+<section class="section"><div class="wrap two">
+<div class="head"><h2>O que já começou</h2><p>Das {{total}} frentes mapeadas, {{iniciadas}} têm trabalho técnico iniciado. Nenhuma está pronta para produção, e dizemos isso em cada página.</p><a class="link" href="/projetos/">Explorar o mapa completo</a></div>
+<ul class="rows">
+{{iniciados}}
+</ul>
+</div></section>
+
+<section class="section dark"><div class="wrap two">
+<div class="head"><h2>Reforma tributária: comece a entender antes de precisar trocar tudo</h2></div>
+<div class="head"><p style="margin-top:0">Nosso protótipo liga sistemas empresariais à calculadora oficial da Receita Federal para CBS, IBS e Imposto Seletivo, e guarda o histórico de cada cálculo.</p><div class="actions"><a class="btn outline" href="/reforma-tributaria/">Conhecer o protótipo</a></div></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="head" style="margin-bottom:0"><h2>Conte qual regra mais dá trabalho para você</h2><p>É com casos concretos que decidimos o que construir primeiro. A conversa também serve para quem busca implantação acompanhada ou ferramentas com IA.</p><div class="actions"><a class="btn primary" href="/contato/">Iniciar uma conversa</a><a class="btn secondary" href="/solucoes/#modalidades">Ver formas de trabalhar juntos</a></div></div>
+</div></section>

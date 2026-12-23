@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071c4d">
+<title>Reforma tributária — BrasilStack</title>
+<meta name="description" content="Protótipo que conecta sistemas empresariais à calculadora oficial da Receita Federal para CBS, IBS e Imposto Seletivo, com histórico e avisos.">
+<link rel="canonical" href="https://brasilstack.com.br/reforma-tributaria/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="BrasilStack">
+<meta property="og:title" content="Reforma tributária — BrasilStack">
+<meta property="og:description" content="Protótipo que conecta sistemas empresariais à calculadora oficial da Receita Federal para CBS, IBS e Imposto Seletivo, com histórico e avisos.">
+<meta property="og:url" content="https://brasilstack.com.br/reforma-tributaria/">
+<meta property="og:image" content="https://brasilstack.com.br/assets/brand/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BrasilStack — Menos complexidade. Mais Brasil.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/nav.js" defer></script>
+<script src="/assets/js/etapas.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav"><div class="wrap navbar">
+<a class="brand" href="/" aria-label="BrasilStack, início"><img src="/assets/brand/logo.svg" alt="" width="38" height="38"><span>Brasil<span>Stack</span></span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+<nav id="navlinks" aria-label="Navegação principal"><a href="/solucoes/">Soluções</a><a href="/reforma-tributaria/" aria-current="page">Reforma tributária</a><a href="/tecnologia/">Tecnologia</a><a href="/projetos/">Projetos</a><a href="/sobre/">Sobre</a><a class="nav-contact" href="/contato/">Contato</a></nav>
+</div></header>
+<main id="conteudo" tabindex="-1">
+<section class="page-head"><div class="wrap"><h1>Prepare seus sistemas para CBS, IBS e Imposto Seletivo</h1><p>Um protótipo de API que usa a calculadora oficial da Receita Federal e acrescenta o que um sistema empresarial precisa em volta dela.</p><div class="actions"><a class="btn primary" href="/contato/?interesse=reforma">Conversar sobre a reforma</a></div></div></section>
+
+<section class="section"><div class="wrap">
+<div class="head"><h2>O caminho de um cálculo</h2><p>Quatro etapas, da venda no seu sistema até a resposta registrada.</p></div>
+<div data-etapas>
+<div class="flow-nodes" role="tablist" aria-label="Etapas do cálculo" hidden>
+<button role="tab" id="aba-1" aria-controls="etapa-1" aria-selected="true">Seu sistema<small>envia a operação</small></button>
+<button role="tab" id="aba-2" aria-controls="etapa-2" aria-selected="false" tabindex="-1">BrasilStack<small>identifica e completa</small></button>
+<button role="tab" id="aba-3" aria-controls="etapa-3" aria-selected="false" tabindex="-1">Calculadora oficial<small>aplica as regras</small></button>
+<button role="tab" id="aba-4" aria-controls="etapa-4" aria-selected="false" tabindex="-1">BrasilStack<small>registra e responde</small></button>
+</div>
+<div class="flow-panel" id="etapa-1"><div><h3>O sistema descreve a operação</h3><p>Data, local e itens, no mesmo formato de entrada da calculadora oficial. O sistema não precisa conhecer a fórmula.</p></div><pre class="code" tabindex="0">POST /v1/calculos
+{
+  "dhFatoGerador": "2027-03-10T10:00:00-03:00",
+  "uf": "RS",
+  "municipio": 4314902,
+  "itens": [{
+    "numero": 1,
+    "nbs": "122011200",
+    "cst": "200",
+    "cClassTrib": "200028",
+    "baseCalculo": 1200.00
+  }]
+}</pre></div>
+<div class="flow-panel" id="etapa-2"><div><h3>A camada confere quem pede e o que falta</h3><p>Cada empresa tem a própria chave de acesso. Quando falta uma alíquota, ela é preenchida por uma tabela configurável, e a resposta avisa que isso aconteceu.</p></div><pre class="code" tabindex="0">Chave da empresa      reconhecida
+Alíquotas de 2027     ausentes no pedido
+Tabela configurável   usada
+<mark>Aviso                 incluído na resposta</mark></pre></div>
+<div class="flow-panel" id="etapa-3"><div><h3>As regras vêm da fonte oficial</h3><p>O cálculo é feito pela calculadora publicada pela Receita Federal, executada em rede interna e em versão fixada. Não reescrevemos a regra oficial.</p></div><pre class="code" tabindex="0">Calculadora oficial
+  regras e tabelas (CST, cClassTrib, NCM, NBS)
+  memória de cálculo por item
+  versão fixada e verificável</pre></div>
+<div class="flow-panel" id="etapa-4"><div><h3>A resposta explica o resultado</h3><p>O histórico fica isolado por empresa. Valores apoiados em estimativa são marcados, para que ninguém os trate como definitivos.</p></div><pre class="code" tabindex="0">{
+  "id_calculo": "…",
+  <mark>"aliquotas_estimadas": true,</mark>
+  "avisos": ["…"],
+  "resultado": { "objetos": ["…"] }
+}</pre></div>
+</div>
+</div></section>
+
+<section class="section tint"><div class="wrap two">
+<div class="head"><h2>O que o protótipo acrescenta</h2><p>A calculadora oficial resolve a regra. Em volta dela, uma empresa ainda precisa de controle.</p></div>
+<dl class="facts">
+<div><dt>Acesso por empresa</dt><dd>Chaves individuais, guardadas apenas como hash.</dd></div>
+<div><dt>Histórico</dt><dd>Cada cálculo pode ser consultado depois, sem misturar empresas.</dd></div>
+<div><dt>Avisos claros</dt><dd>Alíquotas estimadas são identificadas na resposta.</dd></div>
+<div><dt>Integração simples</dt><dd>API REST e um SDK em Python.</dd></div>
+</dl>
+</div></section>
+
+<section class="section"><div class="wrap two">
+<div class="head"><h2>Até onde ele vai hoje</h2></div>
+<dl class="facts">
+<div><dt>Funciona</dt><dd>Cálculo por item, base a partir de campos de NF-e e NFS-e, consulta às tabelas oficiais e histórico.</dd></div>
+<div><dt>Está no plano</dt><dd>Leitura de XML e planilhas, comparação entre a carga atual e a nova, apuração e Simples Nacional.</dd></div>
+<div><dt>Não oferece</dt><dd>Validação oficial, parecer tributário ou garantia de conformidade. O protótipo ainda não deve ser usado em operações reais.</dd></div>
+</dl>
+</div></section>
+
+<section class="section dark"><div class="wrap"><div class="head" style="margin-bottom:0"><h2>Quais sistemas da sua empresa calculam tributo?</h2><p>Essa lista é um bom começo de conversa. Podemos olhar juntos por onde faz sentido iniciar.</p><div class="actions"><a class="btn primary" href="/contato/?interesse=reforma">Falar sobre o meu cenário</a></div><p class="note" style="font-size:15px;margin-top:32px">A BrasilStack não tem vínculo com a Receita Federal. A <a class="link" href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular">calculadora oficial</a> é publicada pelo próprio órgão.</p></div></div></section>
+</main>
+<footer><div class="wrap footer-inner">
+<div><a class="brand" href="/"><img src="/assets/brand/logo.svg" alt="" width="34" height="34"><span>Brasil<span>Stack</span></span></a><p>Infraestrutura de software reutilizável para empresas brasileiras.</p></div>
+<nav aria-label="Rodapé"><ul><li><a href="/solucoes/">Soluções</a></li><li><a href="/reforma-tributaria/">Reforma tributária</a></li><li><a href="/tecnologia/">Tecnologia</a></li><li><a href="/projetos/">Projetos</a></li><li><a href="/sobre/">Sobre</a></li><li><a href="/contato/">Contato</a></li></ul>
+<ul><li><a href="https://wa.me/5519997543327">WhatsApp</a></li><li><a href="https://github.com/BrasilStack">GitHub</a></li><li><a href="https://github.com/BrasilStack/.github/blob/main/CONTRIBUTING.md">Como contribuir</a></li><li><a href="https://github.com/BrasilStack/.github/blob/main/CODE_OF_CONDUCT.md">Código de conduta</a></li><li><a href="https://github.com/BrasilStack/.github/security/advisories/new">Relatar vulnerabilidade</a></li></ul></nav>
+<p class="legal">Iniciativa independente em desenvolvimento, sem vínculo com órgãos públicos. O conteúdo não substitui orientação jurídica, tributária ou contábil.</p>
+</div></footer>
+</body>
+</html>

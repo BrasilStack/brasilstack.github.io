@@ -1,3 +1,37 @@
+# Dependências
 node_modules/
+
+# Testes (Playwright)
 playwright-report/
 test-results/
+blob-report/
+playwright/.cache/
+coverage/
+
+# Logs e temporários
+*.log
+*.tmp
+.cache/
+tmp/
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+.directory
+
+# Editores e ferramentas locais
+.idea/
+.vscode/
+*.swp
+*~
+.claude/settings.local.json

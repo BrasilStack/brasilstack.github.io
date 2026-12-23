@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "node tests/site.spec.cjs",
-    "check:js": "node --check assets/js/app.js && node --check tests/site.spec.cjs",
-    "check": "node --check assets/js/app.js && npm test"
+    "check:js": "node --check assets/js/app.js && node --check assets/js/hero.js && node --check tests/site.spec.cjs",
+    "check": "node --check assets/js/app.js && node --check assets/js/hero.js && npm test"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

@@ -25,8 +25,10 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"BrasilStack","url":"https://brasilstack.com.br/","logo":"https://brasilstack.com.br/assets/brand/logo.svg","description":"Iniciativa independente em desenvolvimento para infraestrutura digital reutilizável para sistemas empresariais no Brasil."},{"@context":"https://schema.org","@type":"WebSite","name":"BrasilStack","url":"https://brasilstack.com.br/","inLanguage":"pt-BR"}]</script>
 <link rel="icon" href="assets/brand/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/hero.css">
 <link rel="stylesheet" href="assets/css/accessibility.css">
 <script src="assets/js/app.js" defer></script>
+<script src="assets/js/hero.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#inicio">Pular para o conteúdo</a>
@@ -44,14 +46,20 @@
 <p class="intro">A BrasilStack propõe transformar a complexidade regulatória brasileira em software reutilizável, interoperável e auditável. Uma base comum para construir o próximo sistema, em vez de reinventar o mesmo.</p>
 <div class="actions"><a class="btn primary" href="#projetos">Explorar projetos</a><a class="btn outline" href="#comunidade">Conheça a iniciativa</a></div>
 </div>
-<div class="hero-art" aria-label="Símbolo BrasilStack: camadas de infraestrutura nas cores do Brasil">
-<div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-<div class="art-grid"></div>
-<div class="stack"><div class="plate back"></div><div class="plate middle"></div><div class="plate front"><span></span></div></div>
-<div class="art-caption"><span>REGRAS</span><span>CONTRATOS</span><span>INTEGRAÇÕES</span></div>
+<div class="hero-art" role="img" aria-label="Quatro sistemas ligados diretamente a quatro obrigações exigem 16 integrações. Com uma base comum entre eles, bastam 8 conexões.">
+<div class="art-status" aria-hidden="true"><span class="art-count">8</span><div class="art-text"><strong>conexões</strong><span>Uma base comum atende a todos.</span></div></div>
+<svg class="art-stage" viewBox="0 0 480 432" aria-hidden="true" focusable="false">
+<text class="art-row" x="0" y="14">SISTEMAS</text>
+<g class="art-wires"><path d="M54 70V360"/><path d="M178 70V360"/><path d="M302 70V360"/><path d="M426 70V360"/></g>
+<g class="art-packets"></g>
+<g class="art-base" transform="translate(240 215)"><rect x="-240" y="-36" width="480" height="72" rx="10"/><text y="-3">Base comum</text><text class="art-base-detail" y="19">regras · contratos · integrações</text></g>
+<g class="art-node"><rect x="0" y="26" width="108" height="44" rx="8"/><text x="54" y="53">ERP</text></g><g class="art-node"><rect x="124" y="26" width="108" height="44" rx="8"/><text x="178" y="53">Contábil</text></g><g class="art-node"><rect x="248" y="26" width="108" height="44" rx="8"/><text x="302" y="53">Fintech</text></g><g class="art-node"><rect x="372" y="26" width="108" height="44" rx="8"/><text x="426" y="53">E-commerce</text></g>
+<g class="art-node"><rect x="0" y="360" width="108" height="44" rx="8"/><text x="54" y="387">NF-e</text></g><g class="art-node"><rect x="124" y="360" width="108" height="44" rx="8"/><text x="178" y="387">eSocial</text></g><g class="art-node"><rect x="248" y="360" width="108" height="44" rx="8"/><text x="302" y="387">SPED</text></g><g class="art-node"><rect x="372" y="360" width="108" height="44" rx="8"/><text x="426" y="387">Tributos</text></g>
+<text class="art-row" x="0" y="428">OBRIGAÇÕES E REGRAS</text>
+</svg>
 </div>
 </div>
-<div class="wrap hero-bottom"><span>Feita para quem constrói software no Brasil.</span><div><i></i><i></i><i></i><i></i></div></div>
+<div class="wrap hero-bottom"><span>Feita para quem constrói software no Brasil.</span><div class="hero-bottom-end"><button class="motion-toggle" type="button" hidden>Pausar animação</button><div aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></div>
 </section>
 <section class="section about" id="missao">
 <div class="wrap split">
